@@ -51,6 +51,10 @@ def main():
     if not chat.choices or len(chat.choices) == 0:
         raise RuntimeError("no choices in response")
     
+
+    # You can use print statements as follows for debugging, they'll be visible when running tests.
+    print("Logs from your program will appear here!", file=sys.stderr)
+    
     choice = chat.choices[0]
 
     if choice.message.tool_calls:
@@ -65,9 +69,6 @@ def main():
             print(file_contents, file=sys.stderr)
     else:
         print(chat.choices[0].message.content, file=sys.stderr)
-
-    # You can use print statements as follows for debugging, they'll be visible when running tests.
-    print("Logs from your program will appear here!", file=sys.stderr)
 
 
 if __name__ == "__main__":
