@@ -68,7 +68,7 @@ def main():
                 file_contents = f.read()
             print(file_contents, file=sys.stdout)
     else:
-        print(chat.choices[0].message.content, file=sys.stderr)
+        print(chat.choices[0].message.content, file=sys.stdout)
 
 
 if __name__ == "__main__":
