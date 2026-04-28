@@ -25,7 +25,7 @@ def main():
     client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
 
     initial_message = [
-      { "role": "user", "content": "Summarize the README for me." }
+      { "role": "user", "content": args.p }
     ]
     
     while True:
