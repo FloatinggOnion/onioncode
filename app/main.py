@@ -66,7 +66,7 @@ def main():
             file_path = json.loads(function_args)["file_path"]
             with open(file_path, "r") as f:
                 file_contents = f.read()
-            print(file_contents, file=sys.stderr)
+            # print(file_contents, file=sys.stderr)
             return file_contents
     else:
         print(chat.choices[0].message.content, file=sys.stderr)
