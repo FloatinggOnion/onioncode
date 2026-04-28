@@ -3,6 +3,8 @@ import os
 from random import choice
 import sys
 import json
+import subprocess
+
 
 from openai import OpenAI
 
@@ -16,6 +18,10 @@ def read_file(file_path: str) -> str:
 def write_file(file_path: str, content: str) -> None:
     with open(file_path, "w") as f:
         f.write(content)
+        
+def bash(command: str) -> str:
+    result = subprocess.run(command, shell=True, capture_output=True, text=True)
+    return result.stdout + result.stderr
 
 
 def main():
@@ -74,6 +80,23 @@ def main():
                       }
                     }
                   }
+                },
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "Bash",
+                    "description": "Execute a shell command",
+                    "parameters": {
+                      "type": "object",
+                      "required": ["command"],
+                      "properties": {
+                        "command": {
+                          "type": "string",
+                          "description": "The command to execute"
+                        }
+                      }
+                    }
+                  }
                 }
             ]
         )
@@ -114,6 +137,15 @@ def main():
                     "role": "tool",
                     "tool_call_id": function_call.id,
                     "content": f"File {file_path} has been written."
+                })
+            elif function_name == "Bash":
+                command = json.loads(function_args)["command"]
+                result = bash(command)
+                
+                initial_message.append({
+                    "role": "tool",
+                    "tool_call_id": function_call.id,
+                    "content": result
                 })
             else:
                 print(chat.choices[0].message.content, file=sys.stdout)
